@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victory Bible Church International | Christ the Rock Sanctuary — Denver, CO</title>
+  <meta name="description"
+    content="Welcome to Victory Bible Church International — Christ the Rock Sanctuary, Denver Colorado. Join us for worship, live sermons, prayer, and community. Raising the foundations of many generations — Isaiah 58:12.">
+  <meta name="keywords"
+    content="VBCI, Victory Bible Church, Christ the Rock Sanctuary, Denver church, live stream, worship, prayer">
+  <meta name="theme-color" content="#4A1578">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Victory Bible Church International | Christ the Rock Sanctuary">
+  <meta property="og:description"
+    content="Join VBCI Denver for worship, live sermons, prayer, and community. Raising the foundations of many generations — Isaiah 58:12.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <!-- Favicon (using logo) -->
+  <link rel="icon" type="image/jpeg" href="assets/images/vbci-logo.jpg">
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Square Web Payments SDK (swap sandbox → production URL when going live) -->
+  <!-- SANDBOX:    https://sandbox.web.squarecdn.com/v1/square.js  -->
+  <!-- PRODUCTION: https://web.squarecdn.com/v1/square.js          -->
+  <script src="https://web.squarecdn.com/v1/square.js"></script>
+</head>
+
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/images/vbci-logo.jpg" alt="VBCI Logo" class="nav__logo-img">
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">VBCI-Denver</span>
+          <span class="nav__logo-subtitle">Christ the Rock</span>
+        </div>
+      </a>
+
+      <div class="nav__links" id="nav-links">
+        <a href="about.html" class="nav__link" data-page="about">About</a>
+        <a href="live-events.html" class="nav__link" data-page="live-events">Live &amp; Events</a>
+        <a href="give.html" class="nav__link" data-page="give">Giving</a>
+        <a href="prayer.html" class="nav__link" data-page="prayer">Prayer Requests</a>
+        <a href="gallery.html" class="nav__link" data-page="gallery">Gallery</a>
+      </div>
+
+      <div class="nav__live" id="nav-live-indicator" onclick="window.location.hash='live-events'">
+        <span class="nav__live-dot"></span>
+        LIVE NOW
+      </div>
+
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ==================== PAGE: HOME ==================== -->
+  <section class="page-section active" id="page-give-thanks" data-page="give-thanks">
+    <div class="confirmation-page">
+      <div class="container">
+
+        <!-- Animated Background Particles -->
+        <div class="confirmation-particles" id="confirmation-particles"></div>
+
+        <div class="confirmation-wrapper">
+
+          <!-- Success Icon -->
+          <div class="confirmation-icon-ring" id="confirm-icon-ring">
+            <div class="confirmation-icon-ring__outer"></div>
+            <div class="confirmation-icon-ring__inner">
+              <span class="confirmation-icon-ring__check" id="confirm-check">✓</span>
+            </div>
+          </div>
+
+          <!-- Main Card -->
+          <div class="glass-card confirmation-card animate-on-scroll" id="confirmation-card">
+            <span class="confirmation-card__badge">Gift Received</span>
+            <h1 class="confirmation-card__title">Thank You for Your Generosity!</h1>
+            <p class="confirmation-card__subtitle">Your giving makes an eternal difference in the lives of people in our
+              community and around the world.</p>
+
+            <!-- Amount Display -->
+            <div class="confirmation-amount" id="confirmation-amount-display" style="display:none;">
+              <span class="confirmation-amount__label">Your Gift</span>
+              <span class="confirmation-amount__value" id="conf-amount-value">$100.00</span>
+              <span class="confirmation-amount__fund" id="conf-fund-label">Tithes &amp; Offerings</span>
+            </div>
+
+            <!-- Scripture -->
+            <div class="confirmation-scripture">
+              <p class="confirmation-scripture__verse">"And God is able to bless you abundantly, so that in all things
+                at all times, having all that you need, you will abound in every good work."</p>
+              <p class="confirmation-scripture__ref">— 2 Corinthians 9:8 (NIV)</p>
+            </div>
+
+            <!-- Steps / What Happens Next -->
+            <div class="confirmation-steps">
+              <h3 class="confirmation-steps__title">What Happens Next</h3>
+              <div class="confirmation-steps__grid">
+                <div class="confirmation-step">
+                  <span class="confirmation-step__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg></span>
+                  <p class="confirmation-step__text">A receipt will be emailed to you from Square for your records.</p>
+                </div>
+                <div class="confirmation-step">
+                  <span class="confirmation-step__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg></span>
+                  <p class="confirmation-step__text">Our pastoral team prays over every gift given to VBCI Denver.</p>
+                </div>
+                <div class="confirmation-step">
+                  <span class="confirmation-step__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="2" y1="12" x2="22" y2="12" />
+                      <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg></span>
+                  <p class="confirmation-step__text">Your gift goes directly to ministry, missions, and community
+                    outreach.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="confirmation-actions">
+              <a href="#give" class="btn btn-gold btn-lg" id="give-again-btn">
+                Give Again
+              </a>
+              <a href="#home" class="btn btn-outline">
+                ← Back to Home
+              </a>
+            </div>
+
+            <p class="confirmation-card__footer-note">
+              Questions? Contact us at <a href="mailto:vbcidenver@gmail.com"
+                style="color:var(--gold-400);">vbcidenver@gmail.com</a> or call <a href="tel:+17203225778"
+                style="color:var(--gold-400);">(720) 322-5778</a>
+            </p>
+          </div>
+
+          <!-- Impact Stats -->
+          <div class="confirmation-impact animate-on-scroll">
+            <div class="glass-card confirmation-impact__card">
+              <span class="confirmation-impact__num">35%</span>
+              <span class="confirmation-impact__label">Ministry &amp; Outreach</span>
+            </div>
+            <div class="glass-card confirmation-impact__card">
+              <span class="confirmation-impact__num">25%</span>
+              <span class="confirmation-impact__label">Missions</span>
+            </div>
+            <div class="glass-card confirmation-impact__card">
+              <span class="confirmation-impact__num">20%</span>
+              <span class="confirmation-impact__label">Operations</span>
+            </div>
+            <div class="glass-card confirmation-impact__card">
+              <span class="confirmation-impact__num">20%</span>
+              <span class="confirmation-impact__label">Community Support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer" id="main-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <!-- Brand -->
+        <div>
+          <img src="assets/images/vbci-logo.jpg" alt="VBCI Logo" class="footer__brand-logo">
+          <h3 class="footer__brand-name">Victory Bible Church International</h3>
+          <p class="footer__brand-sub">Christ the Rock Sanctuary</p>
+          <p class="footer__brand-desc">A place of worship, community, and spiritual growth in Denver, Colorado.
+            &ldquo;Raising the foundations of many generations&rdquo; &mdash; Isaiah 58:12</p>
+          <div class="footer__socials">
+            <a href="https://www.youtube.com/@VBCI-Denver" target="_blank" class="footer__social-link"
+              aria-label="YouTube">▶</a>
+            <a href="https://www.facebook.com/profile.php?id=100067651657708" class="footer__social-link"
+              aria-label="Facebook">f</a>
+            <a href="https://www.instagram.com/vbci_christtherock/" class="footer__social-link"
+              aria-label="Instagram">in</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer__heading">Quick Links</h4>
+          <a href="index.html" class="footer__link">Home</a>
+          <a href="about.html" class="footer__link">About Us</a>
+          <a href="live-events.html" class="footer__link">Live &amp; Events</a>
+          <a href="give.html" class="footer__link">Give Online</a>
+          <a href="prayer.html" class="footer__link">Prayer Requests</a>
+        </div>
+
+        <!-- Connect -->
+        <div>
+          <h4 class="footer__heading">Connect</h4>
+          <a href="gallery.html" class="footer__link">Photo Gallery</a>
+          <a href="https://www.youtube.com/@VBCI-Denver" target="_blank" class="footer__link">YouTube Channel</a>
+          <a href="https://www.facebook.com/profile.php?id=100067651657708" target="_blank"
+            class="footer__link">Facebook</a>
+          <a href="https://www.instagram.com/vbci_christtherock/" target="_blank" class="footer__link">Instagram</a>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="footer__heading">Contact Us</h4>
+          <p class="footer__link">vbcidenver@gmail.com</p>
+          <p class="footer__link">(720) 322-5778</p>
+          <p class="footer__link">60 S Havana St, Aurora, CO 80012</p>
+          <p class="footer__link" style="margin-top: var(--space-4);">
+            <strong style="color: var(--gold-400);">Sunday:</strong> 11:00 AM<br>
+            <strong style="color: var(--gold-400);">Tue Prayer:</strong> 6-7 PM (Zoom)<br>
+            <strong style="color: var(--gold-400);">Wed Prayer:</strong> 6-7 AM (Zoom)<br>
+            <strong style="color: var(--gold-400);">Fri Prayer:</strong> 6-7 AM (Zoom)
+          </p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 Victory Bible Church International. All rights reserved.</p>
+        <p class="footer__motto">&ldquo;Raising the foundations of many generations&rdquo; &mdash; <em>Isaiah 58:12</em>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/livestream.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/donations.js"></script>
+  <script src="js/prayers.js"></script>
+  <script src="js/inspiration.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/theme.js"></script>
+
+
+</body>
+
+</html>

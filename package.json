@@ -1,0 +1,9 @@
+{
+  "name": "vbci-denver-website",
+  "version": "1.0.0",
+  "description": "Victory Bible Church International — Christ the Rock Sanctuary website",
+  "private": true,
+  "dependencies": {
+    "square": "^42.0.0"
+  }
+}

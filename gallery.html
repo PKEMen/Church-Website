@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victory Bible Church International | Christ the Rock Sanctuary — Denver, CO</title>
+  <meta name="description"
+    content="Welcome to Victory Bible Church International — Christ the Rock Sanctuary, Denver Colorado. Join us for worship, live sermons, prayer, and community. Raising the foundations of many generations — Isaiah 58:12.">
+  <meta name="keywords"
+    content="VBCI, Victory Bible Church, Christ the Rock Sanctuary, Denver church, live stream, worship, prayer">
+  <meta name="theme-color" content="#4A1578">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Victory Bible Church International | Christ the Rock Sanctuary">
+  <meta property="og:description"
+    content="Join VBCI Denver for worship, live sermons, prayer, and community. Raising the foundations of many generations — Isaiah 58:12.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <!-- Favicon (using logo) -->
+  <link rel="icon" type="image/jpeg" href="assets/images/vbci-logo.jpg">
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Square Web Payments SDK (swap sandbox → production URL when going live) -->
+  <!-- SANDBOX:    https://sandbox.web.squarecdn.com/v1/square.js  -->
+  <!-- PRODUCTION: https://web.squarecdn.com/v1/square.js          -->
+  <script src="https://web.squarecdn.com/v1/square.js"></script>
+</head>
+
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/images/vbci-logo.jpg" alt="VBCI Logo" class="nav__logo-img">
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">VBCI-Denver</span>
+          <span class="nav__logo-subtitle">Christ the Rock</span>
+        </div>
+      </a>
+
+      <div class="nav__links" id="nav-links">
+        <a href="about.html" class="nav__link" data-page="about">About</a>
+        <a href="live-events.html" class="nav__link" data-page="live-events">Live &amp; Events</a>
+        <a href="give.html" class="nav__link" data-page="give">Giving</a>
+        <a href="prayer.html" class="nav__link" data-page="prayer">Prayer Requests</a>
+        <a href="gallery.html" class="nav__link active" data-page="gallery">Gallery</a>
+      </div>
+
+      <div class="nav__live" id="nav-live-indicator" onclick="window.location.hash='live-events'">
+        <span class="nav__live-dot"></span>
+        LIVE NOW
+      </div>
+
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ==================== PAGE: HOME ==================== -->
+  <section class="page-section active" id="page-gallery" data-page="gallery">
+    <div class="gallery-page">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-header__label">Our Moments</span>
+          <h2 class="section-header__title">Photo Gallery</h2>
+          <p class="section-header__subtitle">Capturing the beautiful moments of our church family.</p>
+        </div>
+
+        <!-- Gallery Preview Mosaic (Local Photos) -->
+        <div class="gallery-preview-section animate-on-scroll">
+          <div class="section-header" style="margin-bottom: var(--space-6);">
+            <span class="section-header__label">Highlights</span>
+            <h3 class="section-header__title" style="font-size: var(--text-2xl);">Curated Moments</h3>
+          </div>
+          <div class="gallery-preview__mosaic" id="gallery-grid">
+            <!-- Populated by gallery.js -->
+          </div>
+        </div>
+
+        <!-- Live Lightroom Album Embed -->
+        <div class="lightroom-embed-section animate-on-scroll">
+          <div class="section-header" style="margin-bottom: var(--space-6);">
+            <span class="section-header__label">Live Album</span>
+            <h3 class="section-header__title" style="font-size: var(--text-2xl);">Full Photo Album</h3>
+            <p class="section-header__subtitle">Browse our complete collection — always up to date from our Lightroom
+              album.</p>
+          </div>
+          <div class="lightroom-embed-wrapper">
+            <div class="lr_embed"
+              style="position: relative; padding-bottom: 50%; height: 0; overflow: hidden; border-radius: var(--radius-2xl); border: 1px solid var(--glass-border); box-shadow: var(--shadow-xl);">
+              <iframe src="https://lightroom.adobe.com/embed/shares/daf66ddfbbe74a83b22c3941d2114720/slideshow"
+                frameborder="0" allowfullscreen title="VBCI Denver Photo Album"
+                style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; border-radius: var(--radius-2xl);">
+              </iframe>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: var(--space-8);">
+            <a href="https://adobe.ly/4b0PGly" target="_blank" rel="noopener" class="btn btn-gold btn-lg"
+              onclick="window.VBCIGallery.openExternal(); return false;">
+              Open Full Gallery in New Tab
+            </a>
+            <p style="font-size: var(--text-xs); color: var(--gray-3); margin-top: var(--space-3);">Powered by Adobe
+              Lightroom</p>
+          </div>
+        </div>
+
+        <!-- Instagram Feed Section -->
+        <div class="instagram-feed-section animate-on-scroll">
+          <div class="section-header">
+            <span class="section-header__label">Follow Us</span>
+            <h3 class="section-header__title" style="font-size: var(--text-2xl);">Instagram Feed</h3>
+            <p class="section-header__subtitle">Stay connected — see what's happening at VBCI Denver on Instagram!</p>
+          </div>
+
+          <!-- Instagram Profile Header -->
+          <div class="instagram-header">
+            <div class="instagram-header__profile">
+              <img src="assets/images/vbci-logo.jpg" alt="VBCI Instagram" class="instagram-header__avatar">
+              <div class="instagram-header__info">
+                <h4 class="instagram-header__handle">@vbci_christtherock</h4>
+                <p class="instagram-header__name">Victory Bible Church International — Christ the Rock Sanctuary</p>
+              </div>
+            </div>
+            <a href="https://www.instagram.com/vbci_christtherock/" target="_blank" rel="noopener"
+              class="btn btn-primary btn-sm instagram-header__follow">
+              Follow on Instagram
+            </a>
+          </div>
+
+          <!-- Instagram Posts Grid (auto-populated from Instagram) -->
+          <div class="instagram-grid" id="instagram-grid">
+            <!-- Populated by gallery.js using Instagram embeds -->
+          </div>
+
+          <!-- Instagram CTA -->
+          <div style="text-align: center; margin-top: var(--space-8);">
+            <a href="https://www.instagram.com/vbci_christtherock/" target="_blank" rel="noopener"
+              class="btn btn-outline btn-lg">
+              View All Posts on Instagram →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE: PAYMENT CONFIRMATION ==================== -->
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer" id="main-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <!-- Brand -->
+        <div>
+          <img src="assets/images/vbci-logo.jpg" alt="VBCI Logo" class="footer__brand-logo">
+          <h3 class="footer__brand-name">Victory Bible Church International</h3>
+          <p class="footer__brand-sub">Christ the Rock Sanctuary</p>
+          <p class="footer__brand-desc">A place of worship, community, and spiritual growth in Denver, Colorado.
+            &ldquo;Raising the foundations of many generations&rdquo; &mdash; Isaiah 58:12</p>
+          <div class="footer__socials">
+            <a href="https://www.youtube.com/@VBCI-Denver" target="_blank" class="footer__social-link"
+              aria-label="YouTube">▶</a>
+            <a href="https://www.facebook.com/profile.php?id=100067651657708" class="footer__social-link"
+              aria-label="Facebook">f</a>
+            <a href="https://www.instagram.com/vbci_christtherock/" class="footer__social-link"
+              aria-label="Instagram">in</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer__heading">Quick Links</h4>
+          <a href="index.html" class="footer__link">Home</a>
+          <a href="about.html" class="footer__link">About Us</a>
+          <a href="live-events.html" class="footer__link">Live &amp; Events</a>
+          <a href="give.html" class="footer__link">Give Online</a>
+          <a href="prayer.html" class="footer__link">Prayer Requests</a>
+        </div>
+
+        <!-- Connect -->
+        <div>
+          <h4 class="footer__heading">Connect</h4>
+          <a href="gallery.html" class="footer__link">Photo Gallery</a>
+          <a href="https://www.youtube.com/@VBCI-Denver" target="_blank" class="footer__link">YouTube Channel</a>
+          <a href="https://www.facebook.com/profile.php?id=100067651657708" target="_blank"
+            class="footer__link">Facebook</a>
+          <a href="https://www.instagram.com/vbci_christtherock/" target="_blank" class="footer__link">Instagram</a>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="footer__heading">Contact Us</h4>
+          <p class="footer__link">vbcidenver@gmail.com</p>
+          <p class="footer__link">(720) 322-5778</p>
+          <p class="footer__link">60 S Havana St, Aurora, CO 80012</p>
+          <p class="footer__link" style="margin-top: var(--space-4);">
+            <strong style="color: var(--gold-400);">Sunday:</strong> 11:00 AM<br>
+            <strong style="color: var(--gold-400);">Tue Prayer:</strong> 6-7 PM (Zoom)<br>
+            <strong style="color: var(--gold-400);">Wed Prayer:</strong> 6-7 AM (Zoom)<br>
+            <strong style="color: var(--gold-400);">Fri Prayer:</strong> 6-7 AM (Zoom)
+          </p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 Victory Bible Church International. All rights reserved.</p>
+        <p class="footer__motto">&ldquo;Raising the foundations of many generations&rdquo; &mdash; <em>Isaiah 58:12</em>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/livestream.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/donations.js"></script>
+  <script src="js/prayers.js"></script>
+  <script src="js/inspiration.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/theme.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victory Bible Church International | Christ the Rock Sanctuary — Denver, CO</title>
+  <meta name="description"
+    content="Welcome to Victory Bible Church International — Christ the Rock Sanctuary, Denver Colorado. Join us for worship, live sermons, prayer, and community. Raising the foundations of many generations — Isaiah 58:12.">
+  <meta name="keywords"
+    content="VBCI, Victory Bible Church, Christ the Rock Sanctuary, Denver church, live stream, worship, prayer">
+  <meta name="theme-color" content="#4A1578">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Victory Bible Church International | Christ the Rock Sanctuary">
+  <meta property="og:description"
+    content="Join VBCI Denver for worship, live sermons, prayer, and community. Raising the foundations of many generations — Isaiah 58:12.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <!-- Favicon (using logo) -->
+  <link rel="icon" type="image/jpeg" href="assets/images/vbci-logo.jpg">
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Square Web Payments SDK (swap sandbox → production URL when going live) -->
+  <!-- SANDBOX:    https://sandbox.web.squarecdn.com/v1/square.js  -->
+  <!-- PRODUCTION: https://web.squarecdn.com/v1/square.js          -->
+  <script src="https://web.squarecdn.com/v1/square.js"></script>
+</head>
+
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/images/vbci-logo.jpg" alt="VBCI Logo" class="nav__logo-img">
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">VBCI-Denver</span>
+          <span class="nav__logo-subtitle">Christ the Rock</span>
+        </div>
+      </a>
+
+      <div class="nav__links" id="nav-links">
+        <a href="about.html" class="nav__link" data-page="about">About</a>
+        <a href="live-events.html" class="nav__link" data-page="live-events">Live &amp; Events</a>
+        <a href="give.html" class="nav__link active" data-page="give">Giving</a>
+        <a href="prayer.html" class="nav__link" data-page="prayer">Prayer Requests</a>
+        <a href="gallery.html" class="nav__link" data-page="gallery">Gallery</a>
+      </div>
+
+      <div class="nav__live" id="nav-live-indicator" onclick="window.location.hash='live-events'">
+        <span class="nav__live-dot"></span>
+        LIVE NOW
+      </div>
+
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ==================== PAGE: HOME ==================== -->
+  <section class="page-section active" id="page-give" data-page="give">
+    <div class="give-page">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-header__label">Generosity</span>
+          <h2 class="section-header__title">Ways to Give</h2>
+          <p class="section-header__subtitle">Your generous giving enables us to impact lives and build God's kingdom.
+            Choose your preferred giving method below.
+          </p>
+        </div>
+
+        <!-- Giving Method Tabs -->
+        <div class="give-tabs animate-on-scroll" id="give-tabs">
+          <button class="give-tab active" data-tab="square" id="tab-square">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="2" y="2" width="20" height="20" rx="3" />
+            </svg>
+            Give with Square
+          </button>
+          <button class="give-tab" data-tab="zelle" id="tab-zelle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            Give with Zelle
+          </button>
+        </div>
+
+        <div class="give-hero animate-on-scroll">
+          <p class="give-hero__verse">"Each of you should give what you have decided in your heart to give, not
+            reluctantly or under compulsion, for God loves a cheerful giver."</p>
+          <p class="give-hero__ref">— 2 Corinthians 9:7 (NIV)</p>
+        </div>
+
+        <!-- Square Tab Panel -->
+        <div class="give-panel" id="panel-square">
+          <div class="give-form animate-on-scroll">
+            <form id="donation-form">
+              <!-- Amount Selection -->
+              <div class="give-form__section">
+                <h3 class="give-form__section-title">Select Amount</h3>
+                <div class="amount-grid" id="amount-grid">
+                  <button type="button" class="amount-btn" data-amount="25">$25</button>
+                  <button type="button" class="amount-btn" data-amount="50">$50</button>
+                  <button type="button" class="amount-btn selected" data-amount="100">$100</button>
+                  <button type="button" class="amount-btn" data-amount="250">$250</button>
+                </div>
+                <div class="form-group" style="margin-top: var(--space-4);">
+                  <label class="form-label" for="custom-amount">Or enter a custom amount</label>
+                  <input type="number" class="form-input" id="custom-amount" placeholder="$ Enter amount" min="1"
+                    step="0.01">
+                </div>
+              </div>
+
+              <!-- Fund Selection -->
+              <div class="give-form__section">
+                <h3 class="give-form__section-title">Giving Fund</h3>
+                <div class="form-group">
+                  <select class="form-select" id="giving-fund">
+                    <option value="tithe">Tithes &amp; Offerings</option>
+                    <option value="missions">Missions</option>
+                    <option value="building">Building Fund</option>
+                    <option value="youth">Youth Ministry</option>
+                    <option value="benevolence">Benevolence</option>
+                    <option value="special">Special Offering</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Recurring Toggle -->
+              <div class="give-form__section">
+                <label class="toggle" id="recurring-toggle">
+                  <div class="toggle__track" id="recurring-track">
+                    <div class="toggle__thumb"></div>
+                  </div>
+                  <span class="toggle__label">Make this a recurring gift</span>
+                </label>
+                <div id="recurring-options" style="display: none; margin-top: var(--space-4);">
+                  <div class="form-group">
+                    <select class="form-select" id="recurring-frequency">
+                      <option value="weekly">Weekly</option>
+                      <option value="biweekly">Every 2 Weeks</option>
+                      <option value="monthly" selected>Monthly</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Donor Info -->
+              <div class="give-form__section">
+                <h3 class="give-form__section-title">Your Information</h3>
+                <div class="form-group">
+                  <label class="form-label" for="donor-name">Full Name</label>
+                  <input type="text" class="form-input" id="donor-name" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="donor-email">Email</label>
+                  <input type="email" class="form-input" id="donor-email" placeholder="your@email.com">
+                </div>
+              </div>
+
+              <!-- ===== Quick Pay: Apple Pay + Google Pay ===== -->
+              <div class="give-form__section" id="wallet-section">
+                <h3 class="give-form__section-title">Quick Pay</h3>
+                <div class="wallet-buttons" id="wallet-buttons">
+                  <div id="apple-pay-button" class="wallet-btn-container"></div>
+                  <div id="google-pay-button" class="wallet-btn-container"></div>
+                  <p class="wallet-unavailable" id="wallet-unavailable" style="display:none;">
+                    Apple Pay and Google Pay are not available in this browser.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Divider -->
+              <div class="wallet-divider" id="wallet-divider">
+                <span>or pay with card</span>
+              </div>
+
+              <!-- Card Entry — Square SDK renders here -->
+              <div class="give-form__section">
+                <h3 class="give-form__section-title">Card Details</h3>
+
+                <div id="card-container" class="square-card-container"></div>
+                <div id="payment-status-container" class="payment-status"></div>
+              </div>
+
+              <!-- Submit -->
+              <button type="button" class="btn btn-gold btn-lg" style="width: 100%;" id="donate-btn">
+                Give with Square
+              </button>
+              <p
+                style="text-align: center; font-size: var(--text-xs); color: var(--gray-3); margin-top: var(--space-3);">
+                Secure payment processed by Square. Your information is protected.
+              </p>
+            </form>
+          </div>
+        </div><!-- /panel-square -->
+
+        <!-- Zelle Tab Panel -->
+        <div class="give-panel" id="panel-zelle" style="display:none;">
+          <div class="zelle-card animate-on-scroll">
+
+            <!-- Header -->
+            <div class="zelle-card__header">
+              <div class="zelle-logo">
+                <svg viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="zelle-logo__svg">
+                  <text x="0" y="20" font-family="Arial, sans-serif" font-weight="900" font-size="22"
+                    fill="#6D1ED4">Zelle</text>
+                </svg>
+              </div>
+              <span class="zelle-card__badge">Instant &amp; Free</span>
+            </div>
+
+            <p class="zelle-card__desc">Send your gift instantly through Zelle — no fees, no processing time. Your full
+              gift goes directly to the ministry.</p>
+
+            <!-- Two-column layout: QR + Instructions -->
+            <div class="zelle-layout">
+
+              <!-- QR Code -->
+              <div class="zelle-qr-wrap">
+                <div class="zelle-qr-frame">
+                  <img src="assets/images/zelle-qr.png" alt="Scan to give via Zelle" class="zelle-qr-img"
+                    id="zelle-qr-img">
+                  <div class="zelle-qr-corner zelle-qr-corner--tl"></div>
+                  <div class="zelle-qr-corner zelle-qr-corner--tr"></div>
+                  <div class="zelle-qr-corner zelle-qr-corner--bl"></div>
+                  <div class="zelle-qr-corner zelle-qr-corner--br"></div>
+                </div>
+                <p class="zelle-qr-hint">Scan with your phone's camera</p>
+                <a href="https://enroll.zellepay.com/qr-codes?data=ewogICJhY3Rpb24iIDogInBheW1lbnQiLAogICJuYW1lIiA6ICJWSUNUT1JZIEJJQkxFIENIVVJDSCBJTlRFUk5BVElPTkFMIiwKICAidG9rZW4iIDogInZiY2lkZW52ZXJAZ21haWwuY29tIgp9"
+                  target="_blank" rel="noopener" class="btn btn-zelle btn-lg" id="zelle-give-btn">
+                  Open Zelle Link
+                </a>
+              </div>
+
+              <!-- Manual Instructions -->
+              <div class="zelle-instructions">
+                <h3 class="zelle-instructions__title">How to Give via Zelle</h3>
+                <ol class="zelle-steps">
+                  <li class="zelle-step">
+                    <span class="zelle-step__num">1</span>
+                    <div>
+                      <strong>Open your banking app</strong>
+                      <p>Look for Zelle in your bank's app (Chase, Bank of America, Wells Fargo, and most major banks
+                        support Zelle).</p>
+                    </div>
+                  </li>
+                  <li class="zelle-step">
+                    <span class="zelle-step__num">2</span>
+                    <div>
+                      <strong>Send to this email</strong>
+                      <p>Search for <button class="zelle-copy-btn" onclick="window.VBCIDonations.copyZelleEmail()"
+                          title="Copy email">vbcidenver@gmail.com <span class="zelle-copy-icon"><svg width="13"
+                              height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg></span></button></p>
+                    </div>
+                  </li>
+                  <li class="zelle-step">
+                    <span class="zelle-step__num">3</span>
+                    <div>
+                      <strong>Enter your gift amount</strong>
+                      <p>Type in any amount. Add a memo like "Tithes" or "Missions" to designate your gift.</p>
+                    </div>
+                  </li>
+                  <li class="zelle-step">
+                    <span class="zelle-step__num">4</span>
+                    <div>
+                      <strong>Confirm &amp; send!</strong>
+                      <p>Your gift is sent instantly — no processing time, no fees.</p>
+                    </div>
+                  </li>
+                </ol>
+
+                <div class="zelle-recipient-card">
+                  <p class="zelle-recipient__label">Send to:</p>
+                  <p class="zelle-recipient__name">Victory Bible Church International</p>
+                  <p class="zelle-recipient__email">vbcidenver@gmail.com</p>
+                  <button class="btn btn-outline btn-sm" onclick="window.VBCIDonations.copyZelleEmail()"
+                    id="copy-zelle-email-btn">
+                    Copy Email
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p class="zelle-card__note">
+              Zelle transfers are bank-level secure. No account information is shared with the church.
+            </p>
+          </div>
+        </div><!-- /panel-zelle -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE: PRAYER REQUESTS ==================== -->
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer" id="main-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <!-- Brand -->
+        <div>
+          <img src="assets/images/vbci-logo.jpg" alt="VBCI Logo" class="footer__brand-logo">
+          <h3 class="footer__brand-name">Victory Bible Church International</h3>
+          <p class="footer__brand-sub">Christ the Rock Sanctuary</p>
+          <p class="footer__brand-desc">A place of worship, community, and spiritual growth in Denver, Colorado.
+            &ldquo;Raising the foundations of many generations&rdquo; &mdash; Isaiah 58:12</p>
+          <div class="footer__socials">
+            <a href="https://www.youtube.com/@VBCI-Denver" target="_blank" class="footer__social-link"
+              aria-label="YouTube">▶</a>
+            <a href="https://www.facebook.com/profile.php?id=100067651657708" class="footer__social-link"
+              aria-label="Facebook">f</a>
+            <a href="https://www.instagram.com/vbci_christtherock/" class="footer__social-link"
+              aria-label="Instagram">in</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer__heading">Quick Links</h4>
+          <a href="index.html" class="footer__link">Home</a>
+          <a href="about.html" class="footer__link">About Us</a>
+          <a href="live-events.html" class="footer__link">Live &amp; Events</a>
+          <a href="give.html" class="footer__link">Give Online</a>
+          <a href="prayer.html" class="footer__link">Prayer Requests</a>
+        </div>
+
+        <!-- Connect -->
+        <div>
+          <h4 class="footer__heading">Connect</h4>
+          <a href="gallery.html" class="footer__link">Photo Gallery</a>
+          <a href="https://www.youtube.com/@VBCI-Denver" target="_blank" class="footer__link">YouTube Channel</a>
+          <a href="https://www.facebook.com/profile.php?id=100067651657708" target="_blank"
+            class="footer__link">Facebook</a>
+          <a href="https://www.instagram.com/vbci_christtherock/" target="_blank" class="footer__link">Instagram</a>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="footer__heading">Contact Us</h4>
+          <p class="footer__link">vbcidenver@gmail.com</p>
+          <p class="footer__link">(720) 322-5778</p>
+          <p class="footer__link">60 S Havana St, Aurora, CO 80012</p>
+          <p class="footer__link" style="margin-top: var(--space-4);">
+            <strong style="color: var(--gold-400);">Sunday:</strong> 11:00 AM<br>
+            <strong style="color: var(--gold-400);">Tue Prayer:</strong> 6-7 PM (Zoom)<br>
+            <strong style="color: var(--gold-400);">Wed Prayer:</strong> 6-7 AM (Zoom)<br>
+            <strong style="color: var(--gold-400);">Fri Prayer:</strong> 6-7 AM (Zoom)
+          </p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 Victory Bible Church International. All rights reserved.</p>
+        <p class="footer__motto">&ldquo;Raising the foundations of many generations&rdquo; &mdash; <em>Isaiah 58:12</em>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/livestream.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/donations.js"></script>
+  <script src="js/prayers.js"></script>
+  <script src="js/inspiration.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/theme.js"></script>
+
+
+</body>
+
+</html>
